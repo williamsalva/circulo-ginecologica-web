@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+
+  /* Marca Ginecológica (tomada del logo) */
+  --color-plum-950: #1f1433;
+  --color-plum-900: #2e1d4a;
+  --color-plum-800: #3a2560;
+  --color-plum-700: #452c6d;
+  --color-plum-500: #6b4d9e;
+  --color-plum-300: #b8a5d6;
+  --color-plum-100: #ece6f5;
+  --color-plum-50: #f7f4fb;
+
+  --color-rose-700: #8f447f;
+  --color-rose-600: #ad478a;
+  --color-rose-400: #d86aa8;
+  --color-rose-200: #f2c6de;
+  --color-rose-100: #fae3ef;
+  --color-rose-50: #fdf3f8;
+
+  --color-teal-700: #1b8082;
+  --color-teal-100: #d5eeee;
+
+  --color-ink: #2a2236;
+  --color-muted: #6e6680;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-spin-slow: spin 22s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-delayed: float 7s ease-in-out 1.5s infinite;
+  --animate-ripple: ripple 6s ease-out infinite;
+  --animate-shine: shine 3.5s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes ripple {
+    0% { transform: scale(0.6); opacity: 0.7; }
+    100% { transform: scale(1.35); opacity: 0; }
+  }
+  @keyframes shine {
+    0% { transform: translateX(-120%) skewX(-20deg); }
+    60%, 100% { transform: translateX(220%) skewX(-20deg); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: var(--color-rose-200);
+    color: var(--color-plum-900);
+  }
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--color-rose-600), var(--color-plum-500) 55%, var(--color-teal-700));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-blush {
+  background:
+    radial-gradient(60% 70% at 85% 10%, rgb(242 198 222 / 0.75), transparent 70%),
+    radial-gradient(50% 60% at 0% 60%, rgb(236 230 245 / 0.9), transparent 70%),
+    linear-gradient(180deg, #fdf3f8 0%, #fbeaf3 100%);
+}
+
+@utility arch {
+  border-radius: 999px 999px 1.75rem 1.75rem;
+}
+
+/* Botones de llamado a la acción dentro de artículos (sin capa: ganan a las utilidades). */
+.cta-box a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #fff;
+  background-image: linear-gradient(100deg, var(--color-rose-600), var(--color-plum-700));
+  box-shadow: 0 12px 30px -14px rgb(173 71 138 / 0.8);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.cta-box a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -14px rgb(69 44 109 / 0.8);
+}
+.cta-box a strong {
+  color: inherit;
+}
+
+/* Sitio de la clínica: la palabra de énfasis de los títulos va en un solo color, sin degradado. */
+.site-clinica .text-gradient {
+  background-image: none;
+  color: var(--color-rose-600);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
